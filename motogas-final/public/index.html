@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>MotoGas | Premium Cooking Gas Delivery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Premium cooking gas delivery service across Kenya. Order your preferred brand and get it delivered to your doorstep within hours.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0B5ED7',
+                        dark: '#0B1F3A',
+                        surface: '#F7F9FC',
+                        ink: '#E2E8F0',
+                        success: '#25D366'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Manrope', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'card': '0 2px 24px rgba(11, 31, 58, 0.06)',
+                        'elev': '0 8px 32px rgba(11, 31, 58, 0.1)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F7F9FC;
+            color: #0B1F3A;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .heading-font { font-family: 'Manrope', sans-serif; }
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(11, 31, 58, 0.15);
+            color: transparent;
+        }
+        .nav-link-hover::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #0B1F3A;
+            transition: width 0.3s ease;
+        }
+        .nav-link-hover:hover::after { width: 100%; }
+
+        /* Custom Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #0B5ED7;
+            cursor: pointer;
+            margin-top: -6px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            background: #E2E8F0;
+            border-radius: 2px;
+        }
+
+        .marquee-container { overflow: hidden; white-space: nowrap; }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-[100] w-full bg-surface/80 backdrop-blur-md border-b border-ink">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="/" class="heading-font text-2xl font-extrabold tracking-tight">Moto<span class="text-primary">Gas</span></a>
+
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#products" class="relative nav-link-hover text-sm font-medium">Gas Products</a>
+                <a href="#how-it-works" class="relative nav-link-hover text-sm font-medium">How It Works</a>
+                <a href="#safety" class="relative nav-link-hover text-sm font-medium">Safety</a>
+                <a href="#faq" class="relative nav-link-hover text-sm font-medium">FAQs</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a id="authNav" href="/login" class="hidden sm:inline text-sm font-semibold text-dark hover:text-primary transition-colors">Log in</a>
+                <a href="/order" class="bg-primary text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-blue-700 transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp"></i> Order via WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-24 pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-ink shadow-card">
+                    <span class="w-2 h-2 rounded-full bg-success"></span>
+                    <span class="text-xs font-semibold uppercase tracking-wider">Trusted LPG Delivery</span>
+                </div>
+                <h1 class="heading-font text-6xl lg:text-7xl font-bold leading-tight">
+                    Cooking Gas <br>
+                    <span class="relative inline-block">
+                        Delivered to Your Door
+                        <svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 300 12" preserveAspectRatio="none">
+                            <path d="M2 8c60-10 180-10 298 0" stroke="#0B5ED7" stroke-width="4" fill="none" />
+                        </svg>
+                    </span>
+                </h1>
+                <p class="text-lg text-dark/70 max-w-md leading-relaxed">
+                    Skip the queues and heavy lifting. Order your preferred brand of cooking gas and we deliver it to your doorstep within hours.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="/order" class="bg-primary text-white px-8 py-4 rounded-full font-semibold hover:bg-blue-700 transition-all">Get Gas Now</a>
+                    <a href="#products" class="px-8 py-4 rounded-full font-semibold border border-ink hover:border-primary transition-all">Explore Gas</a>
+                </div>
+            </div>
+
+            <!-- Hero Visual -->
+            <div class="relative flex justify-center lg:justify-end">
+                <div class="relative w-full max-w-md aspect-square">
+                    <div class="absolute inset-0 bg-primary/5 rounded-full blur-3xl"></div>
+                    <img class="relative z-10 w-full h-full object-contain transform hover:scale-105 transition-transform duration-700" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_400e2d7b86_fbddf20a3548de67.png" alt="3d render of a glossy blue 13kg LPG cooking gas cylinder floating on a soft shadowed panel, clean st" />
+                    <div class="absolute -top-4 -right-4 bg-white p-4 rounded-2xl shadow-elev animate-bounce">
+                        <span class="text-2xl font-bold heading-font">13 KG</span>
+                    </div>
+                    <div class="absolute bottom-10 -left-4 bg-white p-3 rounded-xl shadow-card">
+                        <span class="text-sm font-medium">Available</span>
+                    </div>
+                    <div class="absolute top-1/2 -right-8 bg-white p-3 rounded-xl shadow-card">
+                        <span class="text-sm font-medium">Fast Delivery</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Gas Order Widget -->
+    <section id="order" class="py-20 bg-white relative z-20">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="heading-font text-4xl font-bold mb-4">Quick Order</h2>
+                <p class="text-dark/60">Select your brand, size, and delivery option below.</p>
+            </div>
+
+            <div class="bg-surface p-8 rounded-3xl border border-ink shadow-card">
+                <!-- Brand Switcher -->
+                <div class="mb-10">
+                    <label class="text-xs font-bold uppercase tracking-widest text-dark/40 mb-4 block">Choose Brand</label>
+                    <div class="flex justify-between border-b border-ink pb-2 overflow-x-auto">
+                        <button data-brand="progas" class="brand-tab flex-shrink-0 pb-4 px-2 border-b-2 border-primary font-semibold text-primary transition-all">ProGas</button>
+                        <button data-brand="kgas" class="brand-tab flex-shrink-0 pb-4 px-2 border-b-2 border-transparent text-dark/40 hover:text-dark transition-all">K-Gas</button>
+                        <button data-brand="afrigas" class="brand-tab flex-shrink-0 pb-4 px-2 border-b-2 border-transparent text-dark/40 hover:text-dark transition-all">AfriGas</button>
+                        <button data-brand="seagas" class="brand-tab flex-shrink-0 pb-4 px-2 border-b-2 border-transparent text-dark/40 hover:text-dark transition-all">Sea Gas</button>
+                        <button data-brand="mgas" class="brand-tab flex-shrink-0 pb-4 px-2 border-b-2 border-transparent text-dark/40 hover:text-dark transition-all">M-Gas</button>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-10">
+                    <!-- Size Slider -->
+                    <div>
+                        <label class="text-xs font-bold uppercase tracking-widest text-dark/40 mb-4 block">Size</label>
+                        <input type="range" min="0" max="2" value="1" step="1" id="sizeSlider" class="w-full mb-2">
+                        <div class="flex justify-between text-xs font-medium text-dark/60">
+                            <span>6kg</span>
+                            <span>13kg</span>
+                            <span>50kg</span>
+                        </div>
+                        <p class="mt-4 text-sm text-dark/80">Selected: <strong id="selectedSize">13kg</strong> <span class="text-primary text-xs">(Most Popular)</span></p>
+                    </div>
+
+                    <!-- Delivery Option -->
+                    <div>
+                        <label class="text-xs font-bold uppercase tracking-widest text-dark/40 mb-4 block">Delivery Type</label>
+                        <div class="flex bg-white border border-ink rounded-lg p-1">
+                            <button id="optRefill" class="flex-1 py-2 rounded-md text-sm font-semibold bg-primary text-white transition-all">Refill</button>
+                            <button id="optNew" class="flex-1 py-2 rounded-md text-sm font-semibold text-dark/60 hover:text-dark transition-all">New Cylinder</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Price & CTA -->
+                <div class="mt-10 pt-8 border-t border-ink flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-dark/40 uppercase tracking-widest">Estimated Total</p>
+                        <p class="text-4xl font-bold heading-font"><span class="text-primary text-2xl align-top">KSh</span> <span id="totalPrice">2,450</span></p>
+                    </div>
+                    <a id="quickOrderLink" href="/order?brand=progas&size=13kg&type=refill" class="bg-success text-white px-8 py-4 rounded-xl font-bold flex items-center gap-3 hover:opacity-90 transition-opacity">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Order Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Catalog -->
+    <section id="products" class="py-24 bg-surface">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="heading-font text-5xl font-bold mb-4">Choose Your Cooking Gas</h2>
+                    <p class="text-dark/60 max-w-md">We stock all major trusted brands. Select one below to start your order.</p>
+                </div>
+                <div class="hidden md:block text-right">
+                    <p class="text-xs text-dark/40 uppercase tracking-widest">In Stock</p>
+                    <p class="text-3xl font-bold heading-font">All Brands</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Product Card -->
+                <div class="group">
+                    <div class="bg-white p-8 rounded-2xl border border-ink shadow-card hover:shadow-elev transition-all mb-6 flex items-center justify-center overflow-hidden">
+                        <img class="w-full h-64 object-contain group-hover:scale-110 transition-transform duration-500 grayscale group-hover:grayscale-0" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_0bf4f0b0df_be1390f20bfb924c.png" alt="studio product shot of a blue ProGas 13kg LPG cylinder, clean white background" />
+                    </div>
+                    <div class="px-2">
+                        <h3 class="text-xl font-bold heading-font mb-1">ProGas</h3>
+                        <p class="text-sm text-dark/50 mb-4">Kenya's No.1 LPG brand</p>
+                        <a href="/order?brand=progas&size=13kg&type=refill" class="text-primary text-sm font-semibold flex items-center gap-2">Order via WhatsApp <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="group">
+                    <div class="bg-white p-8 rounded-2xl border border-ink shadow-card hover:shadow-elev transition-all mb-6 flex items-center justify-center overflow-hidden">
+                        <img class="w-full h-64 object-contain group-hover:scale-110 transition-transform duration-500 grayscale group-hover:grayscale-0" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_1f900351a0_f73798f8ba93e03e.png" alt="studio product shot of a red K-Gas 13kg LPG cylinder, clean white background" />
+                    </div>
+                    <div class="px-2">
+                        <h3 class="text-xl font-bold heading-font mb-1">K-Gas</h3>
+                        <p class="text-sm text-dark/50 mb-4">Reliable & affordable</p>
+                        <a href="/order?brand=progas&size=13kg&type=refill" class="text-primary text-sm font-semibold flex items-center gap-2">Order via WhatsApp <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="group">
+                    <div class="bg-white p-8 rounded-2xl border border-ink shadow-card hover:shadow-elev transition-all mb-6 flex items-center justify-center overflow-hidden">
+                        <img class="w-full h-64 object-contain group-hover:scale-110 transition-transform duration-500 grayscale group-hover:grayscale-0" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_093c263752_a73035e5baf50762.png" alt="studio product shot of a green AfriGas 13kg LPG cylinder, clean white background" />
+                    </div>
+                    <div class="px-2">
+                        <h3 class="text-xl font-bold heading-font mb-1">AfriGas</h3>
+                        <p class="text-sm text-dark/50 mb-4">Long-lasting quality</p>
+                        <a href="/order?brand=progas&size=13kg&type=refill" class="text-primary text-sm font-semibold flex items-center gap-2">Order via WhatsApp <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="group">
+                    <div class="bg-white p-8 rounded-2xl border border-ink shadow-card hover:shadow-elev transition-all mb-6 flex items-center justify-center overflow-hidden">
+                        <img class="w-full h-64 object-contain group-hover:scale-110 transition-transform duration-500 grayscale group-hover:grayscale-0" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_bc219b9c73_0e6bef06d4df2464.png" alt="studio product shot of a silver Sea Gas 13kg LPG cylinder, clean white background" />
+                    </div>
+                    <div class="px-2">
+                        <h3 class="text-xl font-bold heading-font mb-1">Sea Gas</h3>
+                        <p class="text-sm text-dark/50 mb-4">Premium performance</p>
+                        <a href="/order?brand=progas&size=13kg&type=refill" class="text-primary text-sm font-semibold flex items-center gap-2">Order via WhatsApp <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-24 bg-white border-t border-ink">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-5xl font-bold">Ordering Gas Is Easy</h2>
+            </div>
+
+            <div class="relative">
+                <div class="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px bg-ink -translate-x-1/2"></div>
+                <div class="space-y-12">
+                    <!-- Step -->
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="md:w-1/2 md:text-right md:pr-12">
+                            <h3 class="text-2xl font-bold heading-font mb-2">Choose Your Gas</h3>
+                            <p class="text-dark/60">Pick your preferred brand and cylinder size from our catalog.</p>
+                        </div>
+                        <div class="relative z-10 w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-bold shadow-elev">1</div>
+                        <div class="md:w-1/2 md:pl-12"></div>
+                    </div>
+                    <!-- Step -->
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="md:w-1/2 md:text-right md:pr-12 md:order-1 order-2"></div>
+                        <div class="relative z-10 w-12 h-12 rounded-full bg-white border border-ink text-dark flex items-center justify-center font-bold shadow-card">2</div>
+                        <div class="md:w-1/2 md:pl-12 md:order-2 order-1">
+                            <h3 class="text-2xl font-bold heading-font mb-2">Enter Your Location</h3>
+                            <p class="text-dark/60">Share your delivery address so we can route the fastest driver.</p>
+                        </div>
+                    </div>
+                    <!-- Step -->
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="md:w-1/2 md:text-right md:pr-12">
+                            <h3 class="text-2xl font-bold heading-font mb-2">Review & Confirm</h3>
+                            <p class="text-dark/60">Check your order summary, then continue to WhatsApp to confirm your delivery.</p>
+                        </div>
+                        <div class="relative z-10 w-12 h-12 rounded-full bg-white border border-ink text-dark flex items-center justify-center font-bold shadow-card">3</div>
+                        <div class="md:w-1/2 md:pl-12"></div>
+                    </div>
+                    <!-- Step -->
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="md:w-1/2 md:text-right md:pr-12 md:order-1 order-2"></div>
+                        <div class="relative z-10 w-12 h-12 rounded-full bg-white border border-ink text-dark flex items-center justify-center font-bold shadow-card">4</div>
+                        <div class="md:w-1/2 md:pl-12 md:order-2 order-1">
+                            <h3 class="text-2xl font-bold heading-font mb-2">WhatsApp Confirmation</h3>
+                            <p class="text-dark/60">Receive live updates and track your delivery in real time.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust / Why Choose Us -->
+    <section class="py-24 bg-surface overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-8 rounded-2xl border border-ink shadow-card hover:-rotate-2 transition-transform">
+                    <i class="fa-solid fa-shield-halved text-4xl text-primary mb-6"></i>
+                    <h3 class="text-xl font-bold heading-font mb-3">Trusted Brands</h3>
+                    <p class="text-dark/60 text-sm">Only certified, sealed LPG cylinders from verified suppliers.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-ink shadow-card hover:rotate-2 transition-transform">
+                    <i class="fa-solid fa-truck-fast text-4xl text-primary mb-6"></i>
+                    <h3 class="text-xl font-bold heading-font mb-3">Doorstep Delivery</h3>
+                    <p class="text-dark/60 text-sm">We bring the gas to you — no carrying, no queues.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-ink shadow-card hover:-rotate-2 transition-transform">
+                    <i class="fa-solid fa-mobile-screen text-4xl text-primary mb-6"></i>
+                    <h3 class="text-xl font-bold heading-font mb-3">Simple Ordering</h3>
+                    <p class="text-dark/60 text-sm">Order in seconds via our website or WhatsApp.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-ink shadow-card hover:rotate-2 transition-transform">
+                    <i class="fa-solid fa-headset text-4xl text-primary mb-6"></i>
+                    <h3 class="text-xl font-bold heading-font mb-3">WhatsApp Support</h3>
+                    <p class="text-dark/60 text-sm">Real human support whenever you need help.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety Section -->
+    <section id="safety" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <img class="rounded-3xl shadow-elev w-full" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_47081fabb3_a8fc02954cd45aa0.png" alt="warm lifestyle photo of a clean modern kitchen with a person safely connecting a cooking gas cylinde" />
+                <div class="absolute inset-0 rounded-3xl bg-dark/10 mix-blend-multiply"></div>
+            </div>
+            <div>
+                <h2 class="heading-font text-5xl font-bold mb-6">LPG Safety Comes First</h2>
+                <p class="text-dark/60 mb-10 text-lg">Follow these simple guidelines to ensure safe usage of your cooking gas at home.</p>
+
+                <div class="space-y-4">
+                    <div class="flex gap-4 items-start p-4 rounded-xl bg-surface border border-ink">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div>
+                            <h4 class="font-bold">Keep Cylinder Upright</h4>
+                            <p class="text-sm text-dark/60">Always store and use the cylinder in an upright position.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start p-4 rounded-xl bg-surface border border-ink">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-fire-flame-simple"></i></div>
+                        <div>
+                            <h4 class="font-bold">Away From Heat</h4>
+                            <p class="text-sm text-dark/60">Never place the cylinder near open flames or direct sunlight.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start p-4 rounded-xl bg-surface border border-ink">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-hand-sparkles"></i></div>
+                        <div>
+                            <h4 class="font-bold">Check Hoses Regularly</h4>
+                            <p class="text-sm text-dark/60">Inspect rubber hoses for cracks and replace if worn.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start p-4 rounded-xl bg-surface border border-ink">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-ban"></i></div>
+                        <div>
+                            <h4 class="font-bold">Never Tamper</h4>
+                            <p class="text-sm text-dark/60">Do not attempt to refill or modify the cylinder yourself.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-24 bg-surface">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="heading-font text-5xl font-bold">FAQs</h2>
+            </div>
+            <div class="divide-y divide-ink border-y border-ink">
+                <details class="group py-6">
+                    <summary class="flex justify-between items-center cursor-pointer list-none font-semibold text-lg">
+                        How fast is delivery?
+                        <span class="text-primary transition-transform group-open:rotate-45"><i class="fa-solid fa-plus"></i></span>
+                    </summary>
+                    <p class="text-dark/60 mt-4 leading-relaxed">Most orders within our coverage areas are delivered within 2–4 hours of confirmation.</p>
+                </details>
+                <details class="group py-6">
+                    <summary class="flex justify-between items-center cursor-pointer list-none font-semibold text-lg">
+                        Do you deliver empty cylinders back?
+                        <span class="text-primary transition-transform group-open:rotate-45"><i class="fa-solid fa-plus"></i></span>
+                    </summary>
+                    <p class="text-dark/60 mt-4 leading-relaxed">Yes. If you choose a refill, our driver will collect your empty cylinder at the same time.</p>
+                </details>
+                <details class="group py-6">
+                    <summary class="flex justify-between items-center cursor-pointer list-none font-semibold text-lg">
+                        How do I confirm and pay for my order?
+                        <span class="text-primary transition-transform group-open:rotate-45"><i class="fa-solid fa-plus"></i></span>
+                    </summary>
+                    <p class="text-dark/60 mt-4 leading-relaxed">Your order is confirmed through WhatsApp. MotoGas will confirm the available payment and delivery arrangements with you before fulfilment.</p>
+                </details>
+                <details class="group py-6">
+                    <summary class="flex justify-between items-center cursor-pointer list-none font-semibold text-lg">
+                        Are all cylinders certified?
+                        <span class="text-primary transition-transform group-open:45"><i class="fa-solid fa-plus"></i></span>
+                    </summary>
+                    <p class="text-dark/60 mt-4 leading-relaxed">Absolutely. Every cylinder meets national LPG safety standards and comes factory-sealed.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <a href="index.html" class="heading-font text-2xl font-extrabold tracking-tight mb-6 inline-block">Moto<span class="text-primary">Gas</span></a>
+                    <p class="text-white/50 text-sm leading-relaxed">Order trusted cooking gas online and get convenient doorstep delivery. Choose your brand, cylinder size and delivery option in a few simple steps.</p>
+                    <a href="/order" class="inline-flex items-center gap-2 mt-6 text-sm font-bold text-white hover:text-primary transition-colors">
+                        Order Gas <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-6 uppercase tracking-widest text-xs text-white/40">Order Gas</h4>
+                    <ul class="space-y-4 text-sm text-white/70">
+                        <li><a href="#order" class="hover:text-white transition-colors">Choose Your Gas</a></li>
+                        <li><a href="#products" class="hover:text-white transition-colors">Gas Brands & Sizes</a></li>
+                        <li><a href="/order" class="hover:text-white transition-colors">Start an Order</a></li>
+                        <li><a href="#how-it-works" class="hover:text-white transition-colors">How It Works</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-6 uppercase tracking-widest text-xs text-white/40">Help & Support</h4>
+                    <ul class="space-y-4 text-sm text-white/70">
+                        <li><a href="#faq" class="hover:text-white transition-colors">Frequently Asked Questions</a></li>
+                        <li><a href="#safety" class="hover:text-white transition-colors">Gas Safety & Care</a></li>
+                        <li><a href="#order" class="hover:text-white transition-colors">Delivery Information</a></li>
+                        <li><a href="/order" class="hover:text-white transition-colors">Order via WhatsApp</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-6 uppercase tracking-widest text-xs text-white/40">Order Support</h4>
+                    <p class="text-white/50 text-sm mb-4">Need help with an order? Continue through WhatsApp and speak with MotoGas.</p>
+                    <a href="/order" class="inline-flex items-center gap-2 bg-white text-dark px-4 py-2 rounded-lg text-sm font-bold">Order via WhatsApp <i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-white/40 text-sm">© 2026 MotoGas. Cooking gas delivery made simple.</p>
+                <div class="flex items-center gap-6 text-white/40 text-sm">
+                    <a href="#order" class="hover:text-white transition-colors">Order</a>
+                    <a href="#how-it-works" class="hover:text-white transition-colors">How It Works</a>
+                    <a href="#faq" class="hover:text-white transition-colors">FAQs</a>
+                    <a href="#safety" class="hover:text-white transition-colors">Safety</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Pricing data per brand (refill, 6kg / 13kg / 50kg)
+        const prices = {
+            progas: [1400, 2450, 7200],
+            kgas:   [1300, 2300, 6800],
+            afrigas:[1350, 2380, 7000],
+            seagas: [1450, 2500, 7400],
+            mgas:   [1250, 2200, 6500]
+        };
+        const sizes = ['6kg', '13kg', '50kg'];
+
+        let currentBrand = 'progas';
+        let currentIndex = 1;
+        let isNew = false;
+
+        function updatePrice() {
+            const base = prices[currentBrand][currentIndex];
+            const total = isNew ? base + 2500 : base;
+            document.getElementById('totalPrice').textContent = total.toLocaleString();
+            document.getElementById('selectedSize').textContent = sizes[currentIndex];
+        }
+
+        // Brand tabs
+        document.querySelectorAll('.brand-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.brand-tab').forEach(t => {
+                    t.classList.remove('border-primary', 'font-semibold', 'text-primary');
+                    t.classList.add('border-transparent', 'text-dark/40');
+                });
+                tab.classList.add('border-primary', 'font-semibold', 'text-primary');
+                tab.classList.remove('border-transparent', 'text-dark/40');
+                currentBrand = tab.dataset.brand;
+                updatePrice();
+            });
+        });
+
+        // Size slider
+        document.getElementById('sizeSlider').addEventListener('input', (e) => {
+            currentIndex = parseInt(e.target.value);
+            updatePrice();
+        });
+
+        // Delivery option toggle
+        const optRefill = document.getElementById('optRefill');
+        const optNew = document.getElementById('optNew');
+        function setActive(opt, other) {
+            opt.classList.add('bg-primary', 'text-white');
+            opt.classList.remove('text-dark/60');
+            other.classList.remove('bg-primary', 'text-white');
+            other.classList.add('text-dark/60');
+        }
+        optRefill.addEventListener('click', () => { isNew = false; setActive(optRefill, optNew); updatePrice(); });
+        optNew.addEventListener('click', () => { isNew = true; setActive(optNew, optRefill); updatePrice(); });
+
+        updatePrice();
+    </script>
+
+<script src="app.js"></script>
+<script>
+(async()=>{try{const r=await fetch('/api/auth/me');if(r.ok){const d=await r.json();const a=document.getElementById('authNav');if(a){a.href='/account';a.textContent=d.user.fullName.split(' ')[0]+' · Account';}}}catch{}})();
+</script>
+</body>
+</html>

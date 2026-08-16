@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <meta charset="utf-8">
+    <title>MotoGas | Complete Your Order</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0B5ED7',
+                        dark: '#0B1F3A',
+                        surface: '#F7F9FC',
+                        ink: '#E2E8F0',
+                        success: '#25D366'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Manrope', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F7F9FC;
+            color: #0B1F3A;
+            font-family: 'Inter', sans-serif;
+        }
+        .heading-font { font-family: 'Manrope', sans-serif; }
+        
+        .step-indicator.active {
+            background-color: #0B5ED7;
+            color: white;
+            border-color: #0B5ED7;
+        }
+        
+        .step-content { display: none; }
+        .step-content.active { display: block; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Compact Header -->
+    <header class="bg-white border-b border-ink px-6 h-16 flex items-center justify-between sticky top-0 z-50">
+        <a href="/" class="heading-font text-xl font-extrabold tracking-tight">Moto<span class="text-primary">Gas</span></a>
+        <div class="flex items-center gap-4"><a href="/login" class="text-primary text-sm font-bold uppercase tracking-widest hover:text-dark">Sign in</a><a href="/" class="text-dark/40 text-sm font-bold uppercase tracking-widest hover:text-dark">Cancel</a></div>
+    </header>
+
+    <!-- Progress Tracker -->
+    <div class="bg-white px-6 py-4 border-b border-ink">
+        <div class="flex items-center justify-between relative">
+            <div class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-0.5 bg-ink -z-10"></div>
+            <div id="dot1" class="step-indicator active w-8 h-8 rounded-full border-2 border-ink bg-white flex items-center justify-center text-xs font-bold transition-all">1</div>
+            <div id="dot2" class="step-indicator w-8 h-8 rounded-full border-2 border-ink bg-white flex items-center justify-center text-xs font-bold transition-all">2</div>
+            <div id="dot3" class="step-indicator w-8 h-8 rounded-full border-2 border-ink bg-white flex items-center justify-center text-xs font-bold transition-all">3</div>
+            <div id="dot4" class="step-indicator w-8 h-8 rounded-full border-2 border-ink bg-white flex items-center justify-center text-xs font-bold transition-all">
+                <i class="fa-solid fa-check"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flow Container -->
+    <main class="flex-1 px-6 py-8 max-w-lg mx-auto w-full">
+        
+        <!-- STEP 1: Choose Your Gas -->
+        <div id="step1" class="step-content active animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <h2 class="heading-font text-2xl font-bold mb-2">Choose Your Gas</h2>
+            <p class="text-dark/40 text-sm mb-8">Select brand and size to continue.</p>
+            
+            <div class="space-y-6">
+                <div class="bg-white p-6 rounded-2xl border border-ink shadow-sm">
+                    <label class="text-[10px] font-bold uppercase tracking-widest text-dark/40 mb-4 block">Selected Product</label>
+                    <div class="flex items-center gap-4">
+                        <div class="w-20 h-20 bg-surface rounded-xl flex items-center justify-center">
+                            <img class="w-full h-full object-contain" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_c2a0e63ef9_f57288556532716c.png" alt="blue ProGas 13kg cylinder" />
+                        </div>
+                        <div>
+                            <h3 id="orderProduct" class="font-bold text-lg">ProGas 13KG</h3>
+                            <p id="orderUnitPrice" class="text-primary font-bold">KSh 2,450</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <label class="text-[10px] font-bold uppercase tracking-widest text-dark/40 block">Quantity</label>
+                    <div class="flex items-center gap-6 bg-white p-4 rounded-xl border border-ink justify-center">
+                        <button id="qtyMinus" type="button" class="w-10 h-10 rounded-full border border-ink flex items-center justify-center hover:bg-surface text-xl"><i class="fa-solid fa-minus"></i></button>
+                        <span id="orderQty" class="text-2xl font-bold heading-font">1</span>
+                        <button id="qtyPlus" type="button" class="w-10 h-10 rounded-full border border-ink flex items-center justify-center hover:bg-surface text-xl"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+
+                <button onclick="nextStep(2)" class="w-full bg-primary text-white py-4 rounded-xl font-bold shadow-lg shadow-primary/20 mt-8">Continue to Delivery</button>
+            </div>
+        </div>
+
+        <!-- STEP 2: Delivery Details -->
+        <div id="step2" class="step-content animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <h2 class="heading-font text-2xl font-bold mb-2">Delivery Details</h2>
+            <p class="text-dark/40 text-sm mb-8">Where should we bring your gas?</p>
+            
+            <form class="space-y-4">
+                <div>
+                    <label class="text-[10px] font-bold uppercase tracking-widest text-dark/40 mb-2 block">Full Name</label>
+                    <input type="text" id="customerName" placeholder="e.g. Jane Njeri" class="w-full bg-white border border-ink px-4 py-4 rounded-xl text-sm focus:outline-none focus:border-primary">
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold uppercase tracking-widest text-dark/40 mb-2 block">Phone Number</label>
+                    <input type="tel" id="customerPhone" placeholder="07XX XXX XXX" class="w-full bg-white border border-ink px-4 py-4 rounded-xl text-sm focus:outline-none focus:border-primary">
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-[10px] font-bold uppercase tracking-widest text-dark/40 mb-2 block">Country</label>
+                        <input type="text" id="customerCountry" list="countryOptions" value="Kenya" autocomplete="country-name" placeholder="e.g. Kenya" class="w-full bg-white border border-ink px-4 py-4 rounded-xl text-sm focus:outline-none focus:border-primary">
+                        <datalist id="countryOptions"></datalist>
+                    </div>
+                    <div>
+                        <label id="customerRegionLabel" class="text-[10px] font-bold uppercase tracking-widest text-dark/40 mb-2 block">County</label>
+                        <input type="text" id="customerRegion" placeholder="e.g. Nairobi County" class="w-full bg-white border border-ink px-4 py-4 rounded-xl text-sm focus:outline-none focus:border-primary">
+                    </div>
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold uppercase tracking-widest text-dark/40 mb-2 block">Town / City / Area</label>
+                    <input type="text" id="customerArea" placeholder="e.g. Kilimani" class="w-full bg-white border border-ink px-4 py-4 rounded-xl text-sm focus:outline-none focus:border-primary">
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold uppercase tracking-widest text-dark/40 mb-2 block">Estate / House Number</label>
+                    <input type="text" id="customerAddress" placeholder="e.g. Green View Apts, House B4" class="w-full bg-white border border-ink px-4 py-4 rounded-xl text-sm focus:outline-none focus:border-primary">
+                </div>
+
+                <button type="button" onclick="nextStep(3)" class="w-full bg-primary text-white py-4 rounded-xl font-bold shadow-lg shadow-primary/20 mt-8">Review Order</button>
+            </form>
+        </div>
+
+        <!-- STEP 3: Review Order -->
+        <div id="step3" class="step-content animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <h2 class="heading-font text-2xl font-bold mb-2">Review Your Order</h2>
+            <p class="text-dark/40 text-sm mb-8">Confirm everything is correct.</p>
+            
+            <div class="space-y-6">
+                <div class="bg-white p-6 rounded-2xl border border-ink divide-y divide-ink">
+                    <div class="pb-4 flex justify-between items-center">
+                        <p class="text-sm text-dark/60 font-medium">Product</p>
+                        <p id="reviewProduct" class="text-sm font-bold">ProGas 13KG (Refill)</p>
+                    </div>
+                    <div class="py-4 flex justify-between items-center">
+                        <p class="text-sm text-dark/60 font-medium">Quantity</p>
+                        <p id="reviewQty" class="text-sm font-bold">1</p>
+                    </div>
+                    <div class="py-4">
+                        <p class="text-sm text-dark/60 font-medium mb-1">Delivery Address</p>
+                        <p id="reviewAddress" class="text-sm font-bold">—</p>
+                    </div>
+                    <div class="pt-4 flex justify-between items-center">
+                        <p class="text-lg font-bold">Total</p>
+                        <p id="reviewTotal" class="text-xl font-extrabold heading-font text-primary">KSh 2,450</p>
+                    </div>
+                </div>
+
+                <div class="bg-primary/5 border border-primary/10 p-4 rounded-xl">
+                    <p class="text-[10px] text-primary font-bold uppercase tracking-widest mb-1">Ordering</p>
+                    <p class="text-sm font-medium">Your order will be confirmed with MotoGas through WhatsApp. No account or online payment is required.</p>
+                </div>
+
+                <button onclick="nextStep(4)" class="w-full bg-success text-white py-4 rounded-xl font-bold flex items-center justify-center gap-3 shadow-lg shadow-success/20 mt-8">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> Confirm & Order via WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <!-- STEP 4: Success / Order Ready -->
+        <div id="step4" class="step-content animate-in zoom-in duration-700 text-center">
+            <div class="w-24 h-24 bg-success/10 text-success rounded-full flex items-center justify-center mx-auto mb-8 text-4xl shadow-inner">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <h2 class="heading-font text-3xl font-bold mb-4">Your Order Is Ready</h2>
+            <p class="text-dark/60 mb-10 leading-relaxed">We've prepared your order details. Click below to continue to WhatsApp and confirm your delivery.</p>
+            
+            <div class="space-y-4">
+                <a id="whatsappLink" href="#" aria-disabled="true" class="hidden block w-full bg-success text-white py-4 rounded-xl font-bold shadow-lg shadow-success/30">Open WhatsApp</a>
+                <button onclick="nextStep(1)" class="block w-full text-dark/40 font-bold py-2 hover:text-dark transition-colors">Edit Order</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Note -->
+    <footer class="p-6 text-center">
+        <p class="text-[10px] text-dark/30 font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+            <i class="fa-solid fa-shield-halved text-success"></i> WhatsApp order confirmation • No account or online payment required
+        </p>
+    </footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
